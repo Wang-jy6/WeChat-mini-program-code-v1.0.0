@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 选择框类型 -->
+  <view class="card">
+    <view class="big-title">Image Analyzer</view>
+    <view class="section-title">Select Box Type</view>
+    <view class="switch-btn-row">
+      <button
+        class="switch-btn {{activeBox==='exp'?'btn-active-exp':''}}"
+        data-box="exp"
+        bindtap="onBoxSwitch"
+      >Experimental</button>
+      <button
+        class="switch-btn {{activeBox==='ctrl'?'btn-active-ctrl':''}}"
+        data-box="ctrl"
+        bindtap="onBoxSwitch"
+      >Control</button>
+    </view>
+    <text class="text-sub">Drag to move, resize corners to adjust box size</text>
+  </view>
+  <!-- 图片选择按钮 -->
+  <view class="card">
+    <button class="button-main" bindtap="chooseImage">Choose Image</button>
+  </view>
+  <!-- Canvas 绘制区域：使用 index-canvas-wrapper -->
+  <view class="card">
+    <view class="index-canvas-wrapper" catchtouchmove="true">
+      <canvas
+        canvas-id="imgCanvas"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+      />
+    </view>
+    <button class="button-main" bindtap="calcRGB">Calculate RGB Values</button>
+    <button class="button-main" bindtap="handleButtonATap">Send to Standard</button>
+  </view>
+  <!-- 分析结果展示 -->
+  <view class="card">
+    <view class="medium-title">Analysis Results</view>
+    <view class="section-title">Experimental Group RGB</view>
+    <view class="std-row">
+      <text class="text-base">R: {{expRGB.R}}</text>
+      <text class="text-base">G: {{expRGB.G}}</text>
+      <text class="text-base">B: {{expRGB.B}}</text>
+    </view>
+    <view class="section-title">Control Group RGB</view>
+    <view class="std-row">
+      <text class="text-base">R: {{ctrlRGB.R}}</text>
+      <text class="text-base">G: {{ctrlRGB.G}}</text>
+      <text class="text-base">B: {{ctrlRGB.B}}</text>
+    </view>
+    <view class="section-title">Ratio Values</view>
+    <view class="ratio-row">
+      <text class="text-base">
+        R Ratio: <text class="rich-formula">{{ratios.R||'--'}}</text>
+      </text>
+      <text class="text-base">
+        G Ratio: <text class="rich-formula">{{ratios.G||'--'}}</text>
+      </text>
+      <text class="text-base">
+        B Ratio: <text class="rich-formula">{{ratios.B||'--'}}</text>
+      </text>
+    </view>
+  </view>
+  <!-- 导航按钮 -->
+  <view class="card">
+    <button class="button-main" bindtap="goToStandardPage">Standard Curve Fitting</button>
+    <button class="button-main" bindtap="goToResultPage">View Results</button>
+    <button class="button-main" bindtap="hisgoToResultPage">History Data</button>
+  </view>
+</view>

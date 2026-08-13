@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="big-title">Concentration Calculation</view>
+  <view class="card">
+    <view class="section-title">Latest Ratio</view>
+    <text class="text-base">Exp{{channel}}/Ctrl{{channel}} = <text class="rich-formula">{{detectVal}}</text></text>
+  </view>
+  <view class="card">
+    <view class="section-title">Calculate Concentration</view>
+    <view class="ratio-row">
+      <input class="text-base" placeholder="Ratio" value="{{detectVal}}" bindinput="onDetectValInput"/>
+      <input class="unit-input" placeholder="Unit" value="{{concUnit}}" bindinput="onUnitInput"/>
+      <button class="button-mini" bindtap="calcConc">Calculate</button>
+    </view>
+    <view class="caption">Result: <text class="rich-formula">{{detectConc}}</text> <text>{{concUnit}}</text></view>
+  </view>
+  <view class="card">
+    <view class="section-title">Fitted Curve Equation</view>
+    <view class="rich-formula">{{curveStr}}</view>
+    <view class="rich-r2">{{r2Str}}</view>
+  </view>
+  <view class="button-group">
+    <button class="button-main" bindtap="goBackHome">Back to Home</button>
+    <button class="button-main" bindtap="goToPrevPage">Previous</button>
+  </view>
+</view>

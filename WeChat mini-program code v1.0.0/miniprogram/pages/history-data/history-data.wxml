@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="section-title">RGB History</view>
+  <view class="ratio-row">
+    <button class="button-mini" bindtap="clearHistory">Clear All</button>
+    <button class="button-mini" bindtap="forceReload">Refresh</button>
+  </view>
+  <block wx:if="{{histories.length}}">
+    <view class="list">
+      <view class="card item" wx:for="{{histories}}" wx:key="index">
+        <text class="caption">#{{index+1}} · {{item.dateStr}}</text>
+        <view class="std-row">
+          <text class="text-base">Exp R: {{item.expR}}</text>
+          <text class="text-base">Ctrl R: {{item.ctrlR}}</text>
+        </view>
+        <view class="std-row">
+          <text class="text-base">Exp G: {{item.expG}}</text>
+          <text class="text-base">Ctrl G: {{item.ctrlG}}</text>
+        </view>
+        <view class="std-row">
+          <text class="text-base">Exp B: {{item.expB}}</text>
+          <text class="text-base">Ctrl B: {{item.ctrlB}}</text>
+        </view>
+      </view>
+    </view>
+  </block>
+  <view wx:else class="empty">
+    <text class="caption">No history yet</text>
+  </view>
+</view>

@@ -1,0 +1,63 @@
+<view class="container">
+  <view class="big-title">Standard Curve Setup</view>
+  <view class="card">
+    <view class="section-title">Standard Points</view>
+    <view class="table-header">
+      <view class="cell">Conc</view>
+      <view class="cell">Exp R</view><view class="cell">Ctrl R</view>
+      <view class="cell">Exp G</view><view class="cell">Ctrl G</view>
+      <view class="cell">Exp B</view><view class="cell">Ctrl B</view>
+    </view>
+    <block wx:for="{{stdPoints}}" wx:for-index="idx" wx:key="idx">
+      <view class="std-row">
+        <input class="text-base" placeholder="Conc" value="{{item.conc}}" data-idx="{{idx}}" data-field="conc" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Exp R" value="{{item.expR}}" data-idx="{{idx}}" data-field="expR" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Ctrl R" value="{{item.ctrlR}}" data-idx="{{idx}}" data-field="ctrlR" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Exp G" value="{{item.expG}}" data-idx="{{idx}}" data-field="expG" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Ctrl G" value="{{item.ctrlG}}" data-idx="{{idx}}" data-field="ctrlG" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Exp B" value="{{item.expB}}" data-idx="{{idx}}" data-field="expB" bindinput="onStdInput"/>
+        <input class="text-base" placeholder="Ctrl B" value="{{item.ctrlB}}" data-idx="{{idx}}" data-field="ctrlB" bindinput="onStdInput"/>
+      </view>
+    </block>
+    <button class="button-main" bindtap="addStdPoint">+ Add Standard Point</button>
+    <button class="button-main" bindtap="clearStdPoints">Clear All Points</button>
+  </view>
+  <view class="card">
+    <view class="section-title">Fit Curve</view>
+    <!-- 通道选择 -->
+    <picker class="picker" mode="selector"
+            range="{{channelList}}"
+            value="{{channelIndex}}"
+            bindchange="onChannelChange">
+      <view class="text-base">
+        Select Channel:
+        <text class="rich-formula">{{channelList[channelIndex]}}</text>
+      </view>
+    </picker>
+    <view class="caption">Concentration Unit:</view>
+    <input class="unit-input" value="{{unit}}" bindinput="onUnitInput" placeholder="Unit"/>
+    <button class="button-main" bindtap="fitCurve">Fit Curve</button>
+  </view>
+  <view class="card">
+    <view class="section-title">Standard Curve Visualization</view>
+    <view class="std-canvas-container">
+      <canvas
+        canvas-id="myCanvas"
+        style="width:{{canvasW}}px;height:{{canvasH}}px;display:block"
+        width="{{canvasW}}"
+        height="{{canvasH}}"
+        class="std-canvas"
+      />
+    </view>
+  </view>
+  <view class="card">
+    <view class="section-title">Standard Curve & R²</view>
+    <view class="rich-formula">{{formula}}</view>
+    <view class="rich-r2">{{r2Str}}</view>
+  </view>
+  <view class="button-group">
+    <button class="button-main" bindtap="goBackHome">Back to Home</button>
+    <button class="button-main" bindtap="goToPrevPage">Previous</button>
+    <button class="button-main" bindtap="goToResultPage">Next</button>
+  </view>
+</view>
